@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Seis meses de nós</title>
+<style>
+  :root{
+    --creme:#faf3ea; --marfim:#fffaf2; --rosa:#d9a7a0; --rosa-suave:#f3ddd6;
+    --bordo:#7a2e3a; --bordo-escuro:#5c2230; --dourado:#c2a15c; --texto:#43302e;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; color:var(--texto);
+    font-family:Georgia,'Times New Roman',serif;
+    background:
+      radial-gradient(ellipse 80% 50% at 50% -10%, #f7e3da 0%, transparent 60%),
+      radial-gradient(ellipse 60% 40% at 90% 110%, #f1dcd2 0%, transparent 55%),
+      var(--creme);
+    min-height:100vh;
+  }
+  .petalas{position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:0}
+  .petala{position:absolute; top:-4vh; color:var(--rosa); opacity:.35; animation:cair linear infinite}
+  @keyframes cair{
+    0%{transform:translateY(0) rotate(0deg)}
+    100%{transform:translateY(112vh) rotate(300deg)}
+  }
+
+  /* ---------- Abertura: envelope ---------- */
+  #abertura{
+    position:relative; z-index:1; min-height:100svh;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    padding:2rem 1.25rem; text-align:center;
+    transition:opacity .9s ease, transform .9s ease;
+  }
+  #abertura.saindo{opacity:0; transform:translateY(-24px); pointer-events:none}
+  .surpresa{
+    font-style:italic; font-size:clamp(1.15rem,4.5vw,1.5rem);
+    color:var(--bordo); margin:0 0 2.2rem; letter-spacing:.02em;
+  }
+  .envelope-botao{
+    background:none; border:none; cursor:pointer; padding:0;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .envelope-botao:focus-visible{outline:2px solid var(--bordo); outline-offset:10px; border-radius:12px}
+  .envelope{
+    display:block; position:relative; width:min(86vw,430px); aspect-ratio:1.55;
+    animation:flutuar 4.5s ease-in-out infinite;
+    filter:drop-shadow(0 24px 34px rgba(122,46,58,.22));
+  }
+  @keyframes flutuar{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+  .envelope .corpo{
+    position:absolute; inset:0; border-radius:10px;
+    background:linear-gradient(160deg,#fdf6ec,#f6e7d7);
+    border:1px solid #e3cdb4; overflow:hidden;
+  }
+  .envelope .corpo::before,.envelope .corpo::after{
+    content:""; position:absolute; inset:0;
+  }
+  .envelope .corpo::before{
+    background:linear-gradient(to top right, transparent 49.6%, #e8d3ba 50%, transparent 50.6%),
+               linear-gradient(to top left, transparent 49.6%, #e8d3ba 50%, transparent 50.6%);
+  }
+  .envelope .carta-dentro{
+    position:absolute; left:5%; right:5%; top:6%; height:88%;
+    background:var(--marfim); border:1px solid #ecdcc6; border-radius:6px;
+    transition:transform 1.1s cubic-bezier(.22,.8,.3,1);
+    display:flex; align-items:flex-start; justify-content:center; padding-top:12%;
+    color:var(--bordo); font-style:italic; font-size:1.05rem;
+  }
+  .envelope .aba{
+    position:absolute; left:0; right:0; top:0; height:52%;
+    background:linear-gradient(180deg,#f9ecdc,#f2ddc6);
+    clip-path:polygon(0 0,100% 0,50% 100%);
+    transform-origin:top center;
+    transition:transform 1s cubic-bezier(.22,.8,.3,1);
+    z-index:3; border-radius:10px 10px 0 0;
+  }
+  .lacre{
+    position:absolute; left:50%; top:50%; z-index:4;
+    width:74px; height:74px; margin:-37px 0 0 -37px;
+    border-radius:50% 46% 52% 48% / 48% 52% 46% 54%;
+    background:radial-gradient(circle at 35% 30%, #a34a58, var(--bordo) 55%, var(--bordo-escuro));
+    box-shadow:0 6px 16px rgba(92,34,48,.4), inset 0 0 0 3px rgba(255,255,255,.08);
+    display:flex; align-items:center; justify-content:center;
+    color:#f7e3da; font-size:1.7rem;
+    transition:transform .7s ease, opacity .7s ease;
+    animation:brilho 3s ease-in-out infinite;
+  }
+  @keyframes brilho{0%,100%{box-shadow:0 6px 16px rgba(92,34,48,.4)}50%{box-shadow:0 6px 26px rgba(163,74,88,.65)}}
+  .envelope.abrindo{animation:none}
+  .envelope.abrindo .aba{transform:rotateX(180deg); z-index:1}
+  .envelope.abrindo .lacre{transform:translateY(46px) rotate(-14deg) scale(.85); opacity:0}
+  .envelope.abrindo .carta-dentro{transform:translateY(-46%); z-index:2}
+  .toque{
+    margin:2.4rem 0 0; font-size:.95rem; letter-spacing:.28em; text-transform:uppercase;
+    color:var(--bordo); animation:pulsar 2.4s ease-in-out infinite;
+  }
+  @keyframes pulsar{0%,100%{opacity:.55}50%{opacity:1}}
+  .seis-meses{display:flex; gap:.55rem; margin-top:2.6rem}
+  .mini-envelope{
+    width:34px; height:23px; border:1px solid var(--rosa); border-radius:3px;
+    position:relative; background:rgba(255,250,242,.7);
+  }
+  .mini-envelope::before{
+    content:""; position:absolute; inset:0;
+    background:linear-gradient(to bottom right, transparent 49%, var(--rosa) 50%, transparent 51%),
+               linear-gradient(to bottom left, transparent 49%, var(--rosa) 50%, transparent 51%);
+    opacity:.7;
+  }
+
+  /* ---------- Carta ---------- */
+  #carta{display:none; position:relative; z-index:1; padding:clamp(1rem,4vw,3.5rem) 1rem 4rem}
+  #carta.visivel{display:block; animation:surgir 1.2s ease both}
+  @keyframes surgir{from{opacity:0; transform:translateY(36px)}to{opacity:1; transform:none}}
+  .papel{
+    max-width:720px; margin:0 auto; background:var(--marfim);
+    background-image:radial-gradient(rgba(194,161,92,.05) 1px, transparent 1px);
+    background-size:22px 22px;
+    border:1px solid #ecdcC6; border-radius:6px;
+    box-shadow:0 30px 60px rgba(92,34,48,.16), 0 4px 14px rgba(92,34,48,.08);
+    padding:clamp(2rem,7vw,4.2rem) clamp(1.4rem,7vw,4rem);
+    position:relative;
+  }
+  .papel::before{
+    content:""; position:absolute; inset:12px; border:1px solid rgba(194,161,92,.35);
+    border-radius:4px; pointer-events:none;
+  }
+  .cabecalho{text-align:center; margin-bottom:2.6rem}
+  .cabecalho .livro{color:var(--dourado); margin-bottom:.6rem}
+  .cabecalho h1{
+    margin:0; font-weight:normal; font-size:clamp(1.9rem,6.5vw,2.7rem);
+    color:var(--bordo); letter-spacing:.01em;
+  }
+  .ornamento{display:flex; align-items:center; justify-content:center; gap:.8rem; margin-top:1rem; color:var(--bordo)}
+  .ornamento::before,.ornamento::after{
+    content:""; height:1px; width:74px;
+    background:linear-gradient(90deg,transparent,var(--dourado));
+  }
+  .ornamento::after{background:linear-gradient(90deg,var(--dourado),transparent)}
+  .texto p{
+    font-size:clamp(1.06rem,2.6vw,1.16rem); line-height:1.85;
+    margin:0 0 1.55em; text-align:justify; hyphens:auto;
+  }
+  .texto p:first-child{
+    font-size:clamp(1.25rem,4vw,1.5rem); color:var(--bordo);
+    text-align:center; font-style:italic;
+  }
+  .assinatura{margin-top:3rem; text-align:right}
+  .assinatura .com-amor{font-style:italic; color:var(--bordo); margin:0 0 .2rem; font-size:1.1rem}
+  .assinatura .nome{
+    font-family:'Segoe Script','Brush Script MT','Apple Chancery',cursive;
+    font-size:clamp(2.2rem,8vw,3rem); color:var(--bordo-escuro); margin:0;
+    transform:rotate(-3deg); display:inline-block;
+  }
+  .fecho{text-align:center; margin-top:3.2rem; color:var(--rosa); font-size:1.3rem}
+  .fecho .seis-meses{justify-content:center; margin-top:1.1rem}
+
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+<div class="petalas" aria-hidden="true" id="petalas"></div>
+
+<section id="abertura">
+  <p class="surpresa">Uma pequena surpresa para você...</p>
+  <button class="envelope-botao" id="abrir" aria-label="Abrir o envelope e ler a carta">
+    <span class="envelope" id="envelope" aria-hidden="true">
+      <span class="corpo"></span>
+      <span class="carta-dentro">Seis meses de nós</span>
+      <span class="aba"></span>
+      <span class="lacre">&#10084;</span>
+    </span>
+  </button>
+  <p class="toque">Toque para abrir</p>
+  <div class="seis-meses" aria-hidden="true">
+    <span class="mini-envelope"></span><span class="mini-envelope"></span><span class="mini-envelope"></span>
+    <span class="mini-envelope"></span><span class="mini-envelope"></span><span class="mini-envelope"></span>
+  </div>
+</section>
+
+<main id="carta" aria-label="Carta de seis meses">
+  <article class="papel">
+    <header class="cabecalho">
+      <div class="livro" aria-hidden="true">
+        <svg width="54" height="38" viewBox="0 0 54 38" fill="none" stroke="currentColor" stroke-width="1.6">
+          <path d="M27 8 C21 3, 12 2, 4 4 V32 C12 30, 21 31, 27 36 C33 31, 42 30, 50 32 V4 C42 2, 33 3, 27 8 Z"/>
+          <path d="M27 8 V36"/>
+          <path d="M9 10 C14 9, 19 9.5, 23 12 M9 16 C14 15, 19 15.5, 23 18 M31 12 C35 9.5, 40 9, 45 10 M31 18 C35 15.5, 40 15, 45 16" stroke-width="1.1" opacity=".7"/>
+        </svg>
+      </div>
+      <h1>Seis meses de nós</h1>
+      <div class="ornamento" aria-hidden="true">&#10084;</div>
+    </header>
+
+    <div class="texto">
+      <p>Meu amor, feliz seis meses para nós! ❤️</p>
+      <p>Seis meses... E, por incrível que pareça, para mim é como se fossem apenas alguns dias. Engraçado como sempre acabamos dizendo isso nas nossas cartas, nas nossas mensagens e em cada comemoração de mais um mês. Mas é verdade. Parece que foi ontem que tudo começou. Foi tudo tão rápido, tão intenso, tão bonito e tão gostoso de viver que, às vezes, eu paro para pensar e nem consigo acreditar em tudo o que já construímos juntos.</p>
+      <p>Eu não tenho palavras suficientes para descrever o quanto foi bom viver esses seis meses ao seu lado. Foram meses de muitas alegrias, descobertas, carinho, beijos, abraços e momentos que guardarei para sempre na memória. Mas também tivemos dias difíceis. Houve lágrimas, tristezas, desentendimentos e momentos em que parecia complicado compreender um ao outro. Às vezes você dizia coisas que eu não conseguia entender, assim como, em outras ocasiões, eu falava coisas que você também não compreendia. Tivemos nossas falhas, nossas recaídas e nossos momentos de fraqueza. Mas, apesar de tudo, continuamos aqui. Continuamos nos escolhendo, aprendendo a nos amar e descobrindo como crescer juntos.</p>
+      <p>E sabe o que é mais engraçado? Quando olho para trás, parece que tudo aconteceu ontem. Parece que foi ontem que faltamos à escola no mesmo dia, justamente quando tínhamos uma prova, e acabamos nos conhecendo na biblioteca. Foi ali que começamos a conversar de verdade, a enxergar um ao outro de uma maneira diferente e, sem perceber, demos início a uma história que hoje significa tanto para mim.</p>
+      <p>Seis meses representam metade de um ano. E, quando penso em tudo o que pode acontecer durante esse tempo, percebo o quanto vivemos, aprendemos e sacrificamos um pelo outro. Mas também percebo algo ainda mais bonito: esse tempo é muito pequeno perto de tudo aquilo que ainda podemos viver. Eu olho para o nosso passado e penso: &quot;Meu Deus, como foi bom viver tudo isso com essa garota!&quot;. E é exatamente por isso que tenho tanta certeza de que quero você fazendo parte do meu futuro.</p>
+      <p>Às vezes, eu me emociono quando penso nessas coisas, porque não é tão simples olhar para trás e perceber o quanto alguém se tornou importante na nossa vida. Eu me lembro da nossa primeira carta, da do primeiro mês, do segundo, do terceiro, do quarto e do quinto. E hoje, recebendo uma carta de seis meses, é impossível não sentir algo diferente. Cada uma delas representa uma parte da nossa história. São lembranças de tudo o que vivemos, de tudo o que sentimos e de tudo o que enfrentamos para chegar até aqui.</p>
+      <p>Eu sei que não sou perfeito, assim como sei que você também tem suas dificuldades. Nenhum de nós chegou a esse relacionamento sabendo exatamente como amar, compreender e conviver com outra pessoa. Mas acredito que uma das coisas mais bonitas de estar com alguém é justamente aprender a enxergar além das qualidades. Porque amar alguém quando tudo está bem é fácil. O verdadeiro companheirismo também aparece quando existem dificuldades, quando precisamos ter paciência, quando não entendemos alguma atitude e quando escolhemos conversar em vez de simplesmente desistir.</p>
+      <p>E isso é algo que me comove muito em você. Eu sei que houve momentos em que você pensou em desistir, momentos em que as circunstâncias, as dificuldades e até pessoas ao nosso redor tornaram nossa caminhada mais complicada. Mas você permaneceu. E eu quero que saiba que valorizo muito isso. Valorizo sua companhia, seu carinho, sua dedicação e cada esforço que você fez para que a nossa história continuasse.</p>
+      <p>Não vou prometer que nossa caminhada será fácil, porque sei que não será. A vida a dois não é um conto de fadas, e o amor não significa que todos os dias serão perfeitos. Haverá dias em que estaremos sorrindo o tempo inteiro, outros em que ficaremos mais quietinhos. Haverá dias de muitos beijos, outros de muitos abraços, dias agitados e dias em que talvez você nem queira olhar para a minha cara. KKKKK. Mas faz parte. Amar também é aprender a conviver, respeitar os momentos do outro, compreender as diferenças e não deixar que um dia difícil apague tudo de bonito que existe entre nós.</p>
+      <p>E, sinceramente, essa é a convivência que desejo para a minha vida. Quero compartilhar com você não apenas os momentos extraordinários, mas também os dias comuns. Quero dividir as pequenas coisas, as preocupações, as conquistas, os sonhos e até aquelas situações bobas que acabam virando histórias engraçadas. Quero chegar em casa e encontrar minha garota, construir nossa rotina, cuidar de você, fazer você feliz e, principalmente, ser alguém que lhe faça bem.</p>
+      <p>Eu espero que, daqui a alguns meses, estejamos ainda mais próximos de realizar nossos planos. Espero estar casado com você, morando juntos, construindo nosso lar e vivendo aquilo que tantas vezes imaginamos. Quero olhar para você e ter a felicidade de saber que aquela garota que conheci na biblioteca se tornou minha esposa, minha companheira e a pessoa com quem escolhi compartilhar a vida.</p>
+      <p>Desde que você chegou, muitas coisas mudaram em mim, até mesmo aquelas que talvez eu nunca tenha percebido ou comentado com você. Mudei pensamentos, amadureci minha maneira de enxergar relacionamentos e passei a compreender muitas coisas de uma forma diferente. Hoje, não tenho interesse em procurar algo em outras pessoas. Meu desejo é cuidar daquilo que tenho com você. Não quero conhecer outras garotas; quero continuar descobrindo cada detalhe da minha garota, porque é com você que desejo escrever os próximos capítulos da minha história.</p>
+      <p>Obrigado por esses seis meses, meu amor. Obrigado pelo companheirismo, pela paciência, pelas cartas, pelos abraços, pelos beijos, pelas risadas e por cada lembrança que construímos. Obrigado por ter permanecido ao meu lado e por também acreditar que podemos ser melhores juntos.</p>
+      <p>Eu não sei exatamente tudo o que o futuro nos reserva, mas sei o que desejo construir nele. Prometo continuar dando o meu melhor, reconhecendo meus erros, aprendendo com nossas dificuldades e fazendo a minha parte para que nossa relação amadureça cada vez mais. Não prometo ausência de guerras, mas prometo não deixar de lutar pelo nosso amor. E, acima de tudo, quero que Deus continue sendo o centro da nossa relação, guiando nossos passos e nos dando sabedoria para enfrentar cada fase.</p>
+      <p>Que venham outros seis meses, um ano, cinco anos, dez anos e uma vida inteira. Que um dia possamos olhar para trás, ler todas essas cartas novamente e perceber que cada palavra escrita aqui se transformou em uma lembrança, em uma conquista e em uma parte da família que construímos.</p>
+      <p>Feliz seis meses, minha princesa. Que essa seja apenas uma pequena parte de uma história muito maior que ainda vamos viver.</p>
+      <p>Eu te amo muito, meu amor. Minha namorada, minha futura esposa e a garota com quem desejo compartilhar todos os meus amanhãs.</p>
+      <p>Obrigado por ser você. Obrigado por nós. ❤️</p>
+    </div>
+
+    <footer class="assinatura">
+      <p class="com-amor">Com amor,</p>
+      <p class="nome">Guilherme</p>
+    </footer>
+
+    <div class="fecho" aria-hidden="true">
+      &#10084;
+      <div class="seis-meses">
+        <span class="mini-envelope"></span><span class="mini-envelope"></span><span class="mini-envelope"></span>
+        <span class="mini-envelope"></span><span class="mini-envelope"></span><span class="mini-envelope"></span>
+      </div>
+    </div>
+  </article>
+</main>
+
+<script>
+  // Pétalas e corações discretos ao fundo
+  (function(){
+    var caixa = document.getElementById('petalas');
+    var simbolos = ['\u2764','\u2740','\u2764','\u00b7'];
+    for (var i = 0; i < 16; i++) {
+      var s = document.createElement('span');
+      s.className = 'petala';
+      s.textContent = simbolos[i % simbolos.length];
+      s.style.left = (Math.random() * 100) + 'vw';
+      s.style.fontSize = (10 + Math.random() * 14) + 'px';
+      s.style.animationDuration = (14 + Math.random() * 16) + 's';
+      s.style.animationDelay = (-Math.random() * 20) + 's';
+      caixa.appendChild(s);
+    }
+  })();
+
+  // Abertura do envelope
+  (function(){
+    var botao = document.getElementById('abrir');
+    var envelope = document.getElementById('envelope');
+    var abertura = document.getElementById('abertura');
+    var carta = document.getElementById('carta');
+    var aberto = false;
+    botao.addEventListener('click', function(){
+      if (aberto) return;
+      aberto = true;
+      envelope.classList.add('abrindo');
+      setTimeout(function(){
+        abertura.classList.add('saindo');
+        setTimeout(function(){
+          abertura.style.display = 'none';
+          carta.classList.add('visivel');
+          window.scrollTo(0, 0);
+        }, 650);
+      }, 1250);
+    });
+  })();
+</script>
+</body>
+</html>
